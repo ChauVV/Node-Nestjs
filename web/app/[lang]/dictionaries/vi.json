@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "description": "Lộ trình học Node.js từ Junior đến Master"
+  },
+  "roadmap": {
+    "title": "Lộ trình Node.js",
+    "intro": "Từ Junior đến Master. Mỗi bài gồm khái niệm, ví dụ chạy được, lỗi thường gặp, câu hỏi phỏng vấn và bài tập.",
+    "completed": "bài đã học",
+    "start": "Bắt đầu",
+    "continue": "Học tiếp"
+  },
+  "lesson": {
+    "back": "← Lộ trình",
+    "markDone": "Đánh dấu đã học",
+    "done": "✓ Đã học (bấm để bỏ đánh dấu)"
+  },
+  "notFound": {
+    "title": "Không tìm thấy bài học",
+    "back": "← Về lộ trình"
+  },
+  "error": {
+    "title": "Không tải được dữ liệu",
+    "hint": "API có đang chạy không? Chạy npm run start:dev ở thư mục gốc (port 3001).",
+    "retry": "Thử lại"
+  },
+  "language": "Ngôn ngữ"
+}

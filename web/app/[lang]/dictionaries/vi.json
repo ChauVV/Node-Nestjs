@@ -20,7 +20,7 @@
   },
   "error": {
     "title": "Không tải được dữ liệu",
-    "hint": "API có đang chạy không? Chạy npm run start:dev ở thư mục gốc (port 3001).",
+    "hint": "Đã có lỗi xảy ra. Thử tải lại trang.",
     "retry": "Thử lại"
   },
   "language": "Ngôn ngữ"

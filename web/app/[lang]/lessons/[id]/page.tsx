@@ -2,15 +2,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DoneButton } from "@/components/done-button";
 import { Markdown } from "@/components/markdown";
-import { getLesson } from "@/lib/api";
 import { hasLocale } from "@/lib/i18n";
+import { getLesson, lessonIds } from "@/lib/lessons";
 import { getDictionary } from "../../dictionaries";
+
+export function generateStaticParams() {
+  return lessonIds.map((id) => ({ id }));
+}
 
 export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/[id]">) {
   const { lang, id } = await params;
   if (!hasLocale(lang)) notFound();
-  const [dict, lesson] = await Promise.all([getDictionary(lang), getLesson(id, lang)]);
+  const lesson = getLesson(id, lang);
   if (!lesson) notFound();
+  const dict = await getDictionary(lang);
 
   return (
     <article className="space-y-8">
@@ -25,7 +30,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
       <Markdown>{lesson.content}</Markdown>
 
       <footer className="space-y-6 border-t border-zinc-200 pt-6 dark:border-zinc-800">
-        <DoneButton id={lesson.id} done={lesson.done} labels={dict.lesson} />
+        <DoneButton id={lesson.id} labels={dict.lesson} />
         <nav className="flex justify-between gap-4 text-sm">
           {lesson.prev ? (
             <Link href={`/${lang}/lessons/${lesson.prev.id}`} className="hover:underline">

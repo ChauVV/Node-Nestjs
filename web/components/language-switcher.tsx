@@ -65,24 +65,31 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
     restoreAnchor(pathname);
   }, [pathname]);
 
+  // Cả nút là một toggle: bấm chỗ nào cũng chuyển sang ngôn ngữ còn lại.
+  const next = locales[(locales.indexOf(current) + 1) % locales.length];
+  const href = `/${next}${rest}`;
+
   return (
-    <div role="group" aria-label={label} className="flex rounded-lg border border-zinc-300 p-0.5 text-sm dark:border-zinc-700">
+    <Link
+      href={href}
+      scroll={false}
+      onClick={() => saveAnchor(href)}
+      aria-label={`${label}: ${next.toUpperCase()}`}
+      className="group flex rounded-lg border border-zinc-300 p-0.5 text-sm hover:border-zinc-400 dark:border-zinc-700 dark:hover:border-zinc-500"
+    >
       {locales.map((l) => (
-        <Link
+        <span
           key={l}
-          href={`/${l}${rest}`}
-          scroll={false}
-          onClick={() => l !== current && saveAnchor(`/${l}${rest}`)}
-          aria-current={l === current ? "true" : undefined}
+          aria-hidden="true"
           className={
             l === current
               ? "rounded-md bg-emerald-600 px-2.5 py-1 font-medium text-white"
-              : "rounded-md px-2.5 py-1 text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              : "rounded-md px-2.5 py-1 text-zinc-600 group-hover:bg-zinc-100 dark:text-zinc-400 dark:group-hover:bg-zinc-800"
           }
         >
           {l.toUpperCase()}
-        </Link>
+        </span>
       ))}
-    </div>
+    </Link>
   );
 }

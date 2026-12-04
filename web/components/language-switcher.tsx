@@ -2,11 +2,68 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import { locales, type Locale } from "@/lib/i18n";
 
+// Đổi ngôn ngữ = đổi URL (/vi/... -> /en/...), tức là một lần điều hướng.
+// Để người đọc không bị mất chỗ, trước khi chuyển ta ghi lại đoạn văn đang ở đầu
+// màn hình (thứ tự block + đã đọc bao nhiêu % của block đó), sau khi chuyển thì
+// cuộn tới đúng block tương ứng ở bản dịch. Hai bản dịch có cùng cấu trúc markdown
+// nên thứ tự block khớp nhau, dù độ dài chữ khác nhau.
+const KEY = "lang-switch-anchor";
+const BLOCKS = "main :is(h1,h2,h3,h4,p,li,pre,blockquote,table)";
+
+type Anchor = { path: string; index: number; ratio: number; docRatio: number };
+
+function headerOffset() {
+  return document.querySelector("body > header")?.getBoundingClientRect().bottom ?? 0;
+}
+
+function saveAnchor(path: string) {
+  const top = headerOffset();
+  const blocks = Array.from(document.querySelectorAll<HTMLElement>(BLOCKS));
+  const index = blocks.findIndex((el) => el.getBoundingClientRect().bottom > top);
+  const rect = blocks[index]?.getBoundingClientRect();
+  const ratio = rect ? Math.min(1, Math.max(0, (top - rect.top) / rect.height)) : 0;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const anchor: Anchor = { path, index, ratio, docRatio: max > 0 ? scrollY / max : 0 };
+  sessionStorage.setItem(KEY, JSON.stringify(anchor));
+}
+
+function restoreAnchor(path: string) {
+  const raw = sessionStorage.getItem(KEY);
+  if (!raw) return;
+  const anchor: Anchor = JSON.parse(raw);
+  if (anchor.path !== path) return;
+  sessionStorage.removeItem(KEY);
+
+  // Nội dung có thể chưa render xong (vd. loading.tsx ở dev) -> thử lại vài frame.
+  let frames = 0;
+  const tryScroll = () => {
+    const blocks = document.querySelectorAll<HTMLElement>(BLOCKS);
+    const el = blocks[anchor.index];
+    if (el) {
+      const rect = el.getBoundingClientRect();
+      window.scrollTo({ top: scrollY + rect.top + anchor.ratio * rect.height - headerOffset(), behavior: "instant" });
+    } else if (++frames < 120) {
+      requestAnimationFrame(tryScroll);
+    } else {
+      // Cấu trúc không khớp: cuộn theo tỉ lệ chiều dài trang.
+      const max = document.documentElement.scrollHeight - innerHeight;
+      window.scrollTo({ top: anchor.docRatio * max, behavior: "instant" });
+    }
+  };
+  tryScroll();
+}
+
 export function LanguageSwitcher({ current, label }: { current: Locale; label: string }) {
+  const pathname = usePathname();
   // "/vi/lessons/x" -> "/lessons/x": giữ nguyên trang, chỉ đổi locale.
-  const rest = usePathname().replace(/^\/[^/]+/, "");
+  const rest = pathname.replace(/^\/[^/]+/, "");
+
+  useEffect(() => {
+    restoreAnchor(pathname);
+  }, [pathname]);
 
   return (
     <div role="group" aria-label={label} className="flex rounded-lg border border-zinc-300 p-0.5 text-sm dark:border-zinc-700">
@@ -14,6 +71,8 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
         <Link
           key={l}
           href={`/${l}${rest}`}
+          scroll={false}
+          onClick={() => l !== current && saveAnchor(`/${l}${rest}`)}
           aria-current={l === current ? "true" : undefined}
           className={
             l === current

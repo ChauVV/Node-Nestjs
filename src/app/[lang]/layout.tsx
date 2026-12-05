@@ -33,18 +33,21 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const courses = getCourses(lang);
 
   return (
-    <html lang={lang} className={`${inter.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+    <html lang={lang} className={`${inter.variable} ${geistMono.variable} antialiased`}>
+      <body>
         <SidebarProvider>
-          <SiteHeader lang={lang} dict={dict} />
-          <div className="mx-auto flex w-full max-w-7xl flex-1">
-            {/* Sidebar nằm ngoài <main>: LanguageSwitcher đánh số các block trong main để giữ vị trí đọc */}
-            <Sidebar lang={lang} courses={getCourses(lang)} label={dict.sidebar.title} />
-            <main className="min-w-0 flex-1 px-4 py-8 lg:px-12">
-              <div className="mx-auto max-w-3xl">{children}</div>
-            </main>
+          <div className="flex min-h-dvh">
+            <Sidebar lang={lang} courses={courses} labels={dict.sidebar} />
+            <div className="flex min-w-0 flex-1 flex-col">
+              <SiteHeader lang={lang} dict={dict} courses={courses} />
+              {/* Sidebar nằm ngoài <main>: LanguageSwitcher đánh số các block trong main để giữ vị trí đọc */}
+              <main className="flex-1 px-4 py-10 lg:px-8">
+                <div className="mx-auto max-w-3xl">{children}</div>
+              </main>
+            </div>
           </div>
         </SidebarProvider>
       </body>

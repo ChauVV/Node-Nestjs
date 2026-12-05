@@ -18,7 +18,10 @@
   },
   "sidebar": {
     "open": "Danh sách bài học",
-    "title": "Các khóa học"
+    "title": "Các khóa học",
+    "home": "Trang chủ",
+    "search": "Tìm bài học...",
+    "noResults": "Không tìm thấy bài nào"
   },
   "notFound": {
     "title": "Không tìm thấy bài học",

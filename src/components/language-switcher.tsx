@@ -16,7 +16,7 @@ const BLOCKS = "main :is(h1,h2,h3,h4,p,li,pre,blockquote,table)";
 type Anchor = { path: string; index: number; ratio: number; docRatio: number };
 
 function headerOffset() {
-  return document.querySelector("body > header")?.getBoundingClientRect().bottom ?? 0;
+  return document.querySelector("[data-site-header]")?.getBoundingClientRect().bottom ?? 0;
 }
 
 function saveAnchor(path: string) {

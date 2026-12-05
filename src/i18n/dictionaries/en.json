@@ -18,7 +18,10 @@
   },
   "sidebar": {
     "open": "Lesson list",
-    "title": "Courses"
+    "title": "Courses",
+    "home": "Home",
+    "search": "Search lessons...",
+    "noResults": "No lessons found"
   },
   "notFound": {
     "title": "Lesson not found",

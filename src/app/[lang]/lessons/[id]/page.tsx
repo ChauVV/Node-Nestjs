@@ -19,12 +19,8 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
   return (
     <article className="space-y-8">
       <header className="space-y-2">
-        <p className="text-sm text-zinc-500">
-          <Link href={`/${lang}/courses/${lesson.course.id}`} className="hover:underline">
-            {lesson.course.title}
-          </Link>
-          <span className="mx-1.5">›</span>
-          <span className="font-medium text-emerald-600">{lesson.level}</span>
+        <p className="text-sm font-medium text-emerald-600">
+          {lesson.course.title} · {lesson.level}
         </p>
         <h1 className="text-3xl font-bold">{lesson.title}</h1>
       </header>

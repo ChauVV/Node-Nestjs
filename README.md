@@ -1,99 +1,78 @@
 # Node.js Mastery
 
-Web app học Node.js theo lộ trình **Junior → Middle → Senior → Master** (34 bài), song ngữ **Tiếng Việt / English**. Mỗi bài có: mục tiêu, khái niệm, ví dụ chạy được, lỗi thường gặp, câu hỏi phỏng vấn kèm gợi ý, bài tập.
+Web app học backend với **3 khóa học** (55 bài), song ngữ **Tiếng Việt / English**:
 
-- **Web**: Next.js 16 App Router (`web/`), chạy độc lập: bundle `lessons/` lúc build (`import.meta.glob`), prerender mọi bài, route theo locale `/vi/...`, `/en/...`, syntax highlight bằng rehype-highlight. Tiến độ học lưu trong `localStorage` của trình duyệt.
-- **API** (tuỳ chọn, để học NestJS): NestJS 12 (thư mục gốc), đọc bài học từ `lessons/<lang>/` và lưu tiến độ vào `data/progress.json`. Web không gọi API.
+1. **Node.js** (31 bài): Junior → Middle → Senior → Master.
+2. **NestJS** (15 bài): Cơ bản → Trung cấp → Nâng cao.
+3. **Dự án thực tế** (9 bài): xây từng hệ thống hoàn chỉnh, từ REST API đến production.
+
+Bài lý thuyết có: mục tiêu, khái niệm, ví dụ chạy được, lỗi thường gặp, câu hỏi phỏng vấn kèm gợi ý, bài tập. Bài dự án có: mục tiêu, kiến trúc, các bước triển khai, chạy thử, lỗi thường gặp, hướng mở rộng.
+
+Web app Next.js 16 (App Router), không có backend: nội dung trong `content/` được bundle lúc build (`import.meta.glob`) và mọi trang được prerender. Route theo locale `/vi/...`, `/en/...`; menu các khóa học luôn hiện ở cột trái (drawer trên mobile); syntax highlight bằng rehype-highlight.
 
 ## Chạy
 
-Yêu cầu: Node.js ≥ 22.22 (Nest CLI 12 yêu cầu), npm 11.
+Yêu cầu: Node.js ≥ 20.9, npm 11.
 
 ```bash
-npm --prefix web install    # Web
-npm run web:dev             # Web  -> http://localhost:3000
-
-npm install                 # API (tuỳ chọn)
-npm run start:dev           # API  -> http://localhost:3001
+npm install
+npm run dev        # -> http://localhost:3000
 ```
-
-## Deploy (Vercel)
-
-1. Import repo trên vercel.com → **Root Directory**: `web`. Giữ bật "Include files outside the root directory" (web cần đọc `../lessons`).
-2. Deploy. Không cần biến môi trường.
-
-GitHub Pages không dùng được: app cần `proxy.ts` (redirect `/` → `/vi`) và Partial Prerender, không export tĩnh được.
 
 > npm 10.9 bị lỗi `Cannot read properties of null (reading 'edgesOut')` khi cài: dùng `npx npm@11 install` hoặc `npm i -g npm@11`.
 
-## API
+## Deploy (Vercel)
 
-| Method | Path | Mô tả |
-|---|---|---|
-| GET | `/lessons?lang=vi\|en` | Roadmap theo cấp độ, kèm `done` cho từng bài |
-| GET | `/lessons/:id?lang=vi\|en` | Nội dung markdown, `prev` / `next` |
-| PUT | `/lessons/:id/done` | Đánh dấu đã học (204) |
-| DELETE | `/lessons/:id/done` | Bỏ đánh dấu (204) |
+Import repo trên vercel.com rồi deploy, giữ cấu hình mặc định (framework Next.js, Root Directory là thư mục gốc). Không cần biến môi trường.
 
-Biến môi trường (tuỳ chọn): `PORT` (3001), `LESSONS_DIR`, `PROGRESS_FILE`.
+GitHub Pages không dùng được: app cần `proxy.ts` (redirect `/` → `/vi`) và Partial Prerender, không export tĩnh được.
 
 ## Cấu trúc
 
 ```
 .
-├── lessons/                     # Nội dung học
-│   ├── roadmap.json             # Thứ tự bài, tiêu đề vi/en
+├── content/                        # Nội dung học (markdown)
+│   ├── courses.json                # Khóa học → cấp độ → bài, tiêu đề vi/en
 │   ├── vi/<id>.md
 │   └── en/<id>.md
-├── src/                         # NestJS API
-│   ├── main.ts
-│   ├── app.module.ts
-│   └── lessons/
-│       ├── enums/lang.enum.ts
-│       ├── interfaces/lesson.interface.ts
-│       ├── lessons.module.ts
-│       ├── lessons.controller.ts
-│       ├── lessons.service.ts
-│       ├── progress.service.ts
-│       └── progress.service.spec.ts
-├── test/
-│   └── lessons.e2e-spec.ts
-└── web/                         # Next.js
-    ├── proxy.ts                 # "/" -> "/vi"
-    ├── app/
-    │   ├── globals.css
-    │   └── [lang]/
-    │       ├── layout.tsx       # Root layout, header sticky + nút đổi ngôn ngữ
-    │       ├── page.tsx         # Trang lộ trình
-    │       ├── loading.tsx
-    │       ├── error.tsx
-    │       ├── not-found.tsx
-    │       ├── dictionaries.ts
-    │       ├── dictionaries/{vi,en}.json
-    │       └── lessons/[id]/page.tsx
-    ├── components/
-    │   ├── markdown.tsx         # react-markdown + rehype-highlight
-    │   ├── language-switcher.tsx
-    │   ├── roadmap.tsx          # Danh sách bài + tiến độ (client)
-    │   └── done-button.tsx
-    └── lib/
-        ├── lessons.ts           # Roadmap + nội dung .md (bundle lúc build)
-        ├── progress.ts          # Tiến độ trong localStorage
-        └── i18n.ts              # locales, hasLocale
+├── src/
+│   ├── app/                        # Chỉ chứa route
+│   │   ├── globals.css
+│   │   └── [lang]/
+│   │       ├── layout.tsx          # Root layout: header + sidebar + main
+│   │       ├── page.tsx            # Trang chủ: 3 khóa học
+│   │       ├── courses/[course]/page.tsx
+│   │       ├── lessons/[id]/page.tsx
+│   │       └── loading.tsx, error.tsx, not-found.tsx
+│   ├── components/
+│   │   ├── site-header.tsx
+│   │   ├── sidebar.tsx             # Menu 3 khóa học (client)
+│   │   ├── language-switcher.tsx   # Đổi vi/en, giữ vị trí đọc (client)
+│   │   └── markdown.tsx            # react-markdown + rehype-highlight
+│   ├── i18n/
+│   │   ├── config.ts               # locales, hasLocale (dùng được ở server, client, proxy)
+│   │   ├── dictionaries.ts         # getDictionary (server)
+│   │   └── dictionaries/{vi,en}.json
+│   ├── lib/
+│   │   └── courses.ts              # Đọc content/ lúc build: getCourses, getLesson
+│   └── proxy.ts                    # "/" -> "/vi"
+├── next.config.ts
+├── eslint.config.mjs
+└── tsconfig.json                   # alias @/* -> src/*
 ```
 
 ## Thêm bài học
 
-1. Thêm `{ "id": "...", "title": { "vi": "...", "en": "..." } }` vào `lessons/roadmap.json`.
-2. Tạo `lessons/vi/<id>.md` (mục `## Mục tiêu`, `## Khái niệm`, `## Ví dụ`, `## Lỗi thường gặp`, `## Câu hỏi phỏng vấn`, `## Bài tập`, `## Đọc thêm`) và `lessons/en/<id>.md` (`## Goals`, `## Concepts`, `## Examples`, `## Common mistakes`, `## Interview questions`, `## Exercises`, `## Further reading`).
-3. Web: build lại (dev server tự nạp). API: khởi động lại (roadmap được nạp lúc start).
+1. Thêm `{ "id": "...", "title": { "vi": "...", "en": "..." } }` vào cấp độ phù hợp trong `content/courses.json` (id phải là duy nhất trên cả 3 khóa).
+2. Tạo `content/vi/<id>.md` và `content/en/<id>.md`.
+   - Bài lý thuyết: `## Mục tiêu`, `## Khái niệm`, `## Ví dụ`, `## Lỗi thường gặp`, `## Câu hỏi phỏng vấn`, `## Bài tập`, `## Đọc thêm` (en: `## Goals`, `## Concepts`, `## Examples`, `## Common mistakes`, `## Interview questions`, `## Exercises`, `## Further reading`).
+   - Bài dự án: `## Mục tiêu`, `## Kiến trúc`, `## Triển khai`, `## Chạy thử`, `## Lỗi thường gặp`, `## Mở rộng`, `## Đọc thêm` (en: `## Goals`, `## Architecture`, `## Implementation`, `## Try it out`, `## Common mistakes`, `## Extensions`, `## Further reading`).
+3. Bản `en` phải giữ đúng cấu trúc block của bản `vi` (cùng heading, đoạn, list, code block): nút đổi ngôn ngữ dựa vào thứ tự block để giữ vị trí đọc.
+4. Dev server tự nạp lại; production cần build lại.
 
 ## Kiểm tra
 
 ```bash
-npm test            # unit
-npm run test:e2e    # e2e (supertest)
 npm run lint
-npm --prefix web run lint
-npm --prefix web run build
+npm run build
 ```

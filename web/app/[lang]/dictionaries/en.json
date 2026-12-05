@@ -1,22 +1,28 @@
 {
   "meta": {
-    "description": "A Node.js learning roadmap from Junior to Master"
+    "description": "Three courses: Node.js from Junior to Master, NestJS and real-world projects"
   },
-  "roadmap": {
-    "title": "Node.js Roadmap",
-    "intro": "From Junior to Master. Each lesson covers concepts, runnable examples, common mistakes, interview questions and exercises.",
-    "completed": "lessons completed",
-    "start": "Start",
-    "continue": "Continue"
+  "home": {
+    "title": "Learn Node.js & NestJS",
+    "intro": "Three courses that build on each other: Node.js foundations from Junior to Master, NestJS for structured backends, and real-world projects that put it all together. Each lesson covers concepts, runnable examples, common mistakes, interview questions and exercises."
+  },
+  "course": {
+    "label": "Course",
+    "lessons": "lessons",
+    "start": "Start learning",
+    "view": "View roadmap"
   },
   "lesson": {
-    "back": "← Roadmap",
-    "markDone": "Mark as done",
-    "done": "✓ Done (click to undo)"
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "sidebar": {
+    "open": "Lesson list",
+    "title": "Courses"
   },
   "notFound": {
     "title": "Lesson not found",
-    "back": "← Back to roadmap"
+    "back": "← Back to home"
   },
   "error": {
     "title": "Could not load data",

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "nodejs",
+    "title": {"vi": "Node.js", "en": "Node.js"},
+    "description": {"vi": "Từ Junior đến Master: runtime, bất đồng bộ, core module, production và kiến trúc", "en": "From Junior to Master: the runtime, async code, core modules, production and architecture"},
+    "levels": [
+      {
+        "title": {"vi": "Junior", "en": "Junior"},
+        "description": {"vi": "Nền tảng: runtime, module, async, file, HTTP thuần", "en": "Foundations: runtime, modules, async, files, plain HTTP"},
+        "lessons": [
+          { "id": "node-runtime", "title": {"vi": "Node.js là gì: V8, libuv và mô hình single-thread", "en": "What is Node.js: V8, libuv and the single-threaded model"} },
+          { "id": "modules", "title": {"vi": "CommonJS và ES Modules", "en": "CommonJS and ES Modules"} },
+          { "id": "npm", "title": {"vi": "npm, package.json, semver và lockfile", "en": "npm, package.json, semver and lockfiles"} },
+          { "id": "async-basics", "title": {"vi": "Callback → Promise → async/await", "en": "Callback → Promise → async/await"} },
+          { "id": "errors", "title": {"vi": "Xử lý lỗi trong code bất đồng bộ", "en": "Error handling in asynchronous code"} },
+          { "id": "fs-path", "title": {"vi": "File system và path", "en": "File system and path"} },
+          { "id": "http-server", "title": {"vi": "Tự viết HTTP server với node:http", "en": "Building an HTTP server with node:http"} },
+          { "id": "config-env", "title": {"vi": "Biến môi trường và cấu hình", "en": "Environment variables and configuration"} },
+          { "id": "debugging", "title": {"vi": "Debug và công cụ khi phát triển", "en": "Debugging and development tools"} }
+        ]
+      },
+      {
+        "title": {"vi": "Middle", "en": "Middle"},
+        "description": {"vi": "Core chuyên sâu, database, auth, testing", "en": "Core in depth, databases, auth, testing"},
+        "lessons": [
+          { "id": "event-loop", "title": {"vi": "Event loop chi tiết: phases, microtask, nextTick", "en": "The event loop in depth: phases, microtasks, nextTick"} },
+          { "id": "event-emitter", "title": {"vi": "EventEmitter và lập trình hướng sự kiện", "en": "EventEmitter and event-driven programming"} },
+          { "id": "buffer", "title": {"vi": "Buffer, dữ liệu nhị phân và encoding", "en": "Buffer, binary data and encodings"} },
+          { "id": "streams", "title": {"vi": "Streams, pipeline và backpressure", "en": "Streams, pipeline and backpressure"} },
+          { "id": "database", "title": {"vi": "PostgreSQL, ORM và migration", "en": "PostgreSQL, ORMs and migrations"} },
+          { "id": "db-transactions", "title": {"vi": "Index, transaction và vấn đề N+1", "en": "Indexes, transactions and the N+1 problem"} },
+          { "id": "auth", "title": {"vi": "Authentication: hash mật khẩu, session, JWT", "en": "Authentication: password hashing, sessions, JWT"} },
+          { "id": "testing", "title": {"vi": "Testing: unit, integration, e2e", "en": "Testing: unit, integration, e2e"} }
+        ]
+      },
+      {
+        "title": {"vi": "Senior", "en": "Senior"},
+        "description": {"vi": "Production: hiệu năng, hàng đợi, bảo mật, vận hành", "en": "Production: performance, queues, security, operations"},
+        "lessons": [
+          { "id": "worker-threads", "title": {"vi": "worker_threads cho tác vụ nặng CPU", "en": "worker_threads for CPU-heavy work"} },
+          { "id": "child-process-cluster", "title": {"vi": "child_process và cluster", "en": "child_process and cluster"} },
+          { "id": "redis-cache", "title": {"vi": "Caching với Redis", "en": "Caching with Redis"} },
+          { "id": "queues", "title": {"vi": "Background job với BullMQ", "en": "Background jobs with BullMQ"} },
+          { "id": "realtime", "title": {"vi": "Realtime: WebSocket và Server-Sent Events", "en": "Realtime: WebSocket and Server-Sent Events"} },
+          { "id": "security", "title": {"vi": "Bảo mật ứng dụng Node.js", "en": "Securing Node.js applications"} },
+          { "id": "observability", "title": {"vi": "Logging, metrics và tracing", "en": "Logging, metrics and tracing"} },
+          { "id": "performance", "title": {"vi": "Profiling, memory leak và tối ưu hiệu năng", "en": "Profiling, memory leaks and performance tuning"} },
+          { "id": "graceful-shutdown", "title": {"vi": "Vòng đời process, graceful shutdown, health check", "en": "Process lifecycle, graceful shutdown, health checks"} }
+        ]
+      },
+      {
+        "title": {"vi": "Master", "en": "Master"},
+        "description": {"vi": "Bên trong Node, triển khai, kiến trúc, AI", "en": "Node internals, deployment, architecture, AI"},
+        "lessons": [
+          { "id": "node-internals", "title": {"vi": "Node internals: libuv thread pool và V8 GC", "en": "Node internals: the libuv thread pool and V8 GC"} },
+          { "id": "docker", "title": {"vi": "Docker hoá ứng dụng Node.js", "en": "Dockerizing Node.js applications"} },
+          { "id": "ci-cd", "title": {"vi": "CI/CD với GitHub Actions", "en": "CI/CD with GitHub Actions"} },
+          { "id": "scaling-architecture", "title": {"vi": "Scale và kiến trúc hệ thống", "en": "Scaling and system architecture"} },
+          { "id": "ai-integration", "title": {"vi": "Tích hợp AI: gọi LLM, streaming, RAG", "en": "AI integration: calling LLMs, streaming, RAG"} }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nestjs",
+    "title": {"vi": "NestJS", "en": "NestJS"},
+    "description": {"vi": "Framework backend có cấu trúc: DI, request lifecycle, database, auth, microservice, GraphQL", "en": "A structured backend framework: DI, the request lifecycle, databases, auth, microservices, GraphQL"},
+    "levels": [
+      {
+        "title": {"vi": "Cơ bản", "en": "Fundamentals"},
+        "description": {"vi": "CLI, DI, controller, request lifecycle, validation, cấu hình", "en": "CLI, DI, controllers, request lifecycle, validation, configuration"},
+        "lessons": [
+          { "id": "nest-intro", "title": {"vi": "NestJS là gì: CLI, cấu trúc project và decorator", "en": "What is NestJS: the CLI, project structure and decorators"} },
+          { "id": "nest-basics", "title": {"vi": "NestJS: module, controller, provider, DI", "en": "NestJS: modules, controllers, providers, DI"} },
+          { "id": "nest-http", "title": {"vi": "Controller chuyên sâu: routing, tham số, response, upload file", "en": "Controllers in depth: routing, parameters, responses, file uploads"} },
+          { "id": "nest-lifecycle", "title": {"vi": "Request lifecycle: middleware, guard, interceptor, pipe, filter", "en": "Request lifecycle: middleware, guards, interceptors, pipes, filters"} },
+          { "id": "validation", "title": {"vi": "Validation, DTO và chuẩn hoá lỗi API", "en": "Validation, DTOs and consistent API errors"} },
+          { "id": "nest-config", "title": {"vi": "Cấu hình với ConfigModule và validate biến môi trường", "en": "Configuration with ConfigModule and environment validation"} }
+        ]
+      },
+      {
+        "title": {"vi": "Trung cấp", "en": "Intermediate"},
+        "description": {"vi": "Database, auth, module động, tài liệu API", "en": "Databases, auth, dynamic modules, API docs"},
+        "lessons": [
+          { "id": "nest-database", "title": {"vi": "Database trong NestJS: Prisma, TypeORM và transaction", "en": "Databases in NestJS: Prisma, TypeORM and transactions"} },
+          { "id": "nest-auth", "title": {"vi": "Authentication và authorization: Passport, JWT, RBAC", "en": "Authentication and authorization: Passport, JWT, RBAC"} },
+          { "id": "nest-dynamic-modules", "title": {"vi": "Dynamic module, custom decorator và metadata", "en": "Dynamic modules, custom decorators and metadata"} },
+          { "id": "nest-openapi", "title": {"vi": "Tài liệu API với OpenAPI (Swagger)", "en": "API documentation with OpenAPI (Swagger)"} }
+        ]
+      },
+      {
+        "title": {"vi": "Nâng cao", "en": "Advanced"},
+        "description": {"vi": "Realtime, job nền, microservice, GraphQL, kiến trúc", "en": "Realtime, background jobs, microservices, GraphQL, architecture"},
+        "lessons": [
+          { "id": "nest-websockets", "title": {"vi": "WebSocket gateway và Socket.IO", "en": "WebSocket gateways and Socket.IO"} },
+          { "id": "nest-queues-schedule", "title": {"vi": "Queue, cron job và event nội bộ", "en": "Queues, cron jobs and internal events"} },
+          { "id": "nest-microservices", "title": {"vi": "Microservices: transport, message pattern, hybrid app", "en": "Microservices: transports, message patterns, hybrid apps"} },
+          { "id": "nest-graphql", "title": {"vi": "GraphQL với NestJS: code-first, resolver, DataLoader", "en": "GraphQL with NestJS: code-first, resolvers, DataLoader"} },
+          { "id": "nest-architecture", "title": {"vi": "Kiến trúc ứng dụng NestJS lớn: clean architecture, CQRS, monorepo", "en": "Architecting large NestJS apps: clean architecture, CQRS, monorepos"} }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "projects",
+    "title": {"vi": "Dự án thực tế", "en": "Real-world projects"},
+    "description": {"vi": "Xây từng hệ thống hoàn chỉnh bằng Node.js và NestJS, từ API đầu tiên đến production", "en": "Build complete systems with Node.js and NestJS, from a first API to production"},
+    "levels": [
+      {
+        "title": {"vi": "Khởi động", "en": "Starter"},
+        "description": {"vi": "API CRUD, cache, xác thực", "en": "CRUD APIs, caching, authentication"},
+        "lessons": [
+          { "id": "project-task-api", "title": {"vi": "REST API quản lý công việc: NestJS, Prisma, PostgreSQL", "en": "Task manager REST API: NestJS, Prisma, PostgreSQL"} },
+          { "id": "project-url-shortener", "title": {"vi": "Dịch vụ rút gọn link với Redis", "en": "URL shortener with Redis"} },
+          { "id": "project-auth-service", "title": {"vi": "Auth service hoàn chỉnh: đăng ký, refresh token, phân quyền", "en": "A complete auth service: sign-up, refresh tokens, roles"} }
+        ]
+      },
+      {
+        "title": {"vi": "Trung cấp", "en": "Intermediate"},
+        "description": {"vi": "File, realtime, job nền", "en": "Files, realtime, background jobs"},
+        "lessons": [
+          { "id": "project-file-upload", "title": {"vi": "Upload và xử lý ảnh: S3 presigned URL, queue, worker", "en": "Image upload and processing: S3 presigned URLs, queues, workers"} },
+          { "id": "project-chat", "title": {"vi": "Ứng dụng chat realtime: Socket.IO, Redis adapter", "en": "Realtime chat app: Socket.IO and the Redis adapter"} },
+          { "id": "project-notifications", "title": {"vi": "Hệ thống thông báo và email: BullMQ, retry, outbox", "en": "Notifications and email: BullMQ, retries, the outbox pattern"} }
+        ]
+      },
+      {
+        "title": {"vi": "Nâng cao", "en": "Advanced"},
+        "description": {"vi": "Thanh toán, AI, production", "en": "Payments, AI, production"},
+        "lessons": [
+          { "id": "project-payments", "title": {"vi": "Thanh toán và webhook: idempotency, chữ ký, state machine", "en": "Payments and webhooks: idempotency, signatures, state machines"} },
+          { "id": "project-ai-chatbot", "title": {"vi": "Chatbot AI với RAG: pgvector, embedding, streaming", "en": "An AI chatbot with RAG: pgvector, embeddings, streaming"} },
+          { "id": "project-production", "title": {"vi": "Đưa hệ thống lên production: Docker, CI/CD, giám sát", "en": "Taking it to production: Docker, CI/CD, monitoring"} }
+        ]
+      }
+    ]
+  }
+]

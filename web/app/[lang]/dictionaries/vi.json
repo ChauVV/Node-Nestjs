@@ -1,22 +1,28 @@
 {
   "meta": {
-    "description": "Lộ trình học Node.js từ Junior đến Master"
+    "description": "Ba khóa học: Node.js từ Junior đến Master, NestJS và dự án thực tế"
   },
-  "roadmap": {
-    "title": "Lộ trình Node.js",
-    "intro": "Từ Junior đến Master. Mỗi bài gồm khái niệm, ví dụ chạy được, lỗi thường gặp, câu hỏi phỏng vấn và bài tập.",
-    "completed": "bài đã học",
-    "start": "Bắt đầu",
-    "continue": "Học tiếp"
+  "home": {
+    "title": "Học Node.js & NestJS",
+    "intro": "Ba khóa học nối tiếp nhau: nền tảng Node.js từ Junior đến Master, NestJS để xây backend có cấu trúc, và các dự án thực tế để ghép mọi thứ lại. Mỗi bài có khái niệm, ví dụ chạy được, lỗi thường gặp, câu hỏi phỏng vấn và bài tập."
+  },
+  "course": {
+    "label": "Khóa",
+    "lessons": "bài",
+    "start": "Bắt đầu học",
+    "view": "Xem lộ trình"
   },
   "lesson": {
-    "back": "← Lộ trình",
-    "markDone": "Đánh dấu đã học",
-    "done": "✓ Đã học (bấm để bỏ đánh dấu)"
+    "prev": "Bài trước",
+    "next": "Bài tiếp"
+  },
+  "sidebar": {
+    "open": "Danh sách bài học",
+    "title": "Các khóa học"
   },
   "notFound": {
     "title": "Không tìm thấy bài học",
-    "back": "← Về lộ trình"
+    "back": "← Về trang chủ"
   },
   "error": {
     "title": "Không tải được dữ liệu",

@@ -19,26 +19,34 @@ describe('Lessons API (e2e)', () => {
 
   afterAll(() => app.close());
 
-  it('GET /lessons returns the roadmap with progress', async () => {
+  it('GET /lessons returns the courses with progress', async () => {
     const res = await request(app.getHttpServer()).get('/lessons').expect(200);
-    expect(res.body[0].level).toBe('Junior');
-    expect(res.body[0].lessons[0]).toMatchObject({ id: 'node-runtime', done: false });
+    expect(res.body.map((c: { id: string }) => c.id)).toEqual(['nodejs', 'nestjs', 'projects']);
+    expect(res.body[0].levels[0].title).toBe('Junior');
+    expect(res.body[0].levels[0].lessons[0]).toMatchObject({ id: 'node-runtime', done: false });
   });
 
   it('GET /lessons/:id returns content and neighbours', async () => {
     const res = await request(app.getHttpServer()).get('/lessons/node-runtime').expect(200);
     expect(res.body.content).toContain('## Mục tiêu');
+    expect(res.body.course).toEqual({ id: 'nodejs', title: 'Node.js' });
     expect(res.body.prev).toBeNull();
     expect(res.body.next.id).toBe('modules');
   });
 
+  it('prev/next stay inside a course', async () => {
+    const res = await request(app.getHttpServer()).get('/lessons/nest-intro').expect(200);
+    expect(res.body.course.id).toBe('nestjs');
+    expect(res.body.prev).toBeNull();
+  });
+
   it('?lang=en localizes titles; unknown lang is rejected', async () => {
     const res = await request(app.getHttpServer()).get('/lessons?lang=en').expect(200);
-    expect(res.body[0].lessons[1].title).toBe('CommonJS and ES Modules');
+    expect(res.body[0].levels[0].lessons[1].title).toBe('CommonJS and ES Modules');
     await request(app.getHttpServer()).get('/lessons?lang=fr').expect(400);
   });
 
-  it('rejects ids outside the roadmap (path traversal)', async () => {
+  it('rejects ids outside courses.json (path traversal)', async () => {
     await request(app.getHttpServer()).get('/lessons/..%2Fpackage').expect(404);
     await request(app.getHttpServer()).put('/lessons/nope/done').expect(404);
   });

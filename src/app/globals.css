@@ -36,3 +36,9 @@ body {
     scrollbar-color: rgb(161 161 170 / 0.5) transparent;
   }
 }
+
+/* Thanh cuộn ngang của code block: mảnh, tối, hợp nền code (#0d1117). */
+.prose pre {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+}

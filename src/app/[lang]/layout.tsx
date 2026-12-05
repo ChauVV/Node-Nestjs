@@ -45,7 +45,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
               <SiteHeader lang={lang} dict={dict} courses={courses} />
               {/* Sidebar nằm ngoài <main>: LanguageSwitcher đánh số các block trong main để giữ vị trí đọc */}
               <main className="flex-1 px-4 py-10 lg:px-8">
-                <div className="mx-auto max-w-3xl">{children}</div>
+                <div className="mx-auto max-w-[1620px]">{children}</div>
               </main>
             </div>
           </div>

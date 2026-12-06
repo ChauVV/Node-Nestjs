@@ -102,17 +102,55 @@
     ]
   },
   {
+    "id": "advanced",
+    "title": {"vi": "Chuyên sâu: SaaS, sự kiện và AI", "en": "Advanced: SaaS, events and AI"},
+    "description": {"vi": "PostgreSQL nâng cao, Drizzle và RLS, multi-tenancy, API type-safe, Kafka, monorepo Nx, AI agent và một dự án SaaS tổng hợp", "en": "Advanced PostgreSQL, Drizzle and RLS, multi-tenancy, type-safe APIs, Kafka, Nx monorepos, AI agents and a capstone SaaS project"},
+    "levels": [
+      {
+        "title": {"vi": "Dữ liệu và multi-tenancy", "en": "Data and multi-tenancy"},
+        "description": {"vi": "Thiết kế schema, query plan, Drizzle, Row-Level Security, SaaS nhiều tenant", "en": "Schema design, query plans, Drizzle, Row-Level Security, multi-tenant SaaS"},
+        "lessons": [
+          { "id": "pg-schema-design", "title": {"vi": "Thiết kế schema PostgreSQL: chuẩn hoá, constraint, JSONB", "en": "PostgreSQL schema design: normalization, constraints, JSONB"} },
+          { "id": "pg-advanced", "title": {"vi": "PostgreSQL nâng cao: query plan, thiết kế index, lock", "en": "Advanced PostgreSQL: query plans, index design, locking"} },
+          { "id": "drizzle", "title": {"vi": "Drizzle ORM: schema bằng TypeScript, query và migration", "en": "Drizzle ORM: TypeScript schemas, queries and migrations"} },
+          { "id": "postgres-rls", "title": {"vi": "Row-Level Security trong PostgreSQL", "en": "Row-Level Security in PostgreSQL"} },
+          { "id": "multi-tenancy", "title": {"vi": "Kiến trúc SaaS multi-tenant", "en": "Multi-tenant SaaS architecture"} }
+        ]
+      },
+      {
+        "title": {"vi": "API type-safe và sự kiện", "en": "Type-safe APIs and events"},
+        "description": {"vi": "Contract dùng chung FE/BE, RPC, monorepo, Kafka, event-driven", "en": "Shared FE/BE contracts, RPC, monorepos, Kafka, event-driven design"},
+        "lessons": [
+          { "id": "type-safe-api", "title": {"vi": "API type-safe end-to-end: Zod, OpenAPI và contract", "en": "End-to-end type-safe APIs: Zod, OpenAPI and contracts"} },
+          { "id": "trpc-orpc", "title": {"vi": "RPC type-safe với tRPC và oRPC", "en": "Type-safe RPC with tRPC and oRPC"} },
+          { "id": "nx-monorepo", "title": {"vi": "Monorepo với Nx: chia sẻ code giữa Next.js và NestJS", "en": "Nx monorepos: sharing code between Next.js and NestJS"} },
+          { "id": "kafka", "title": {"vi": "Kafka cho Node.js: topic, partition, consumer group", "en": "Kafka for Node.js: topics, partitions, consumer groups"} },
+          { "id": "event-driven", "title": {"vi": "Kiến trúc hướng sự kiện: outbox, idempotent consumer, saga", "en": "Event-driven architecture: outbox, idempotent consumers, sagas"} }
+        ]
+      },
+      {
+        "title": {"vi": "AI", "en": "AI"},
+        "description": {"vi": "AI agent trong sản phẩm và AI trong quy trình làm việc của team", "en": "AI agents in products and AI in the team's workflow"},
+        "lessons": [
+          { "id": "ai-agents", "title": {"vi": "AI agent: tool calling, vòng lặp agent, MCP và eval", "en": "AI agents: tool calling, the agent loop, MCP and evals"} },
+          { "id": "ai-team-workflow", "title": {"vi": "AI trong quy trình team: rules, hooks, subagents, review", "en": "AI in the team workflow: rules, hooks, subagents, review"} }
+        ]
+      }
+    ]
+  },
+  {
     "id": "projects",
     "title": {"vi": "Dự án thực tế", "en": "Real-world projects"},
     "description": {"vi": "Xây từng hệ thống hoàn chỉnh bằng Node.js và NestJS, từ API đầu tiên đến production", "en": "Build complete systems with Node.js and NestJS, from a first API to production"},
     "levels": [
       {
         "title": {"vi": "Khởi động", "en": "Starter"},
-        "description": {"vi": "API CRUD, cache, xác thực", "en": "CRUD APIs, caching, authentication"},
+        "description": {"vi": "API CRUD, cache, xác thực, môi trường và phiên bản", "en": "CRUD APIs, caching, authentication, environments and versions"},
         "lessons": [
           { "id": "project-task-api", "title": {"vi": "REST API quản lý công việc: NestJS, Prisma, PostgreSQL", "en": "Task manager REST API: NestJS, Prisma, PostgreSQL"} },
           { "id": "project-url-shortener", "title": {"vi": "Dịch vụ rút gọn link với Redis", "en": "URL shortener with Redis"} },
-          { "id": "project-auth-service", "title": {"vi": "Auth service hoàn chỉnh: đăng ký, refresh token, phân quyền", "en": "A complete auth service: sign-up, refresh tokens, roles"} }
+          { "id": "project-auth-service", "title": {"vi": "Auth service hoàn chỉnh: đăng ký, refresh token, phân quyền", "en": "A complete auth service: sign-up, refresh tokens, roles"} },
+          { "id": "project-api-versions", "title": {"vi": "API nhiều môi trường và phiên bản: env, v1/v2, Swagger", "en": "An API across environments and versions: env, v1/v2, Swagger"} }
         ]
       },
       {
@@ -126,11 +164,20 @@
       },
       {
         "title": {"vi": "Nâng cao", "en": "Advanced"},
-        "description": {"vi": "Thanh toán, AI, production", "en": "Payments, AI, production"},
+        "description": {"vi": "Thanh toán, AI, scale, production", "en": "Payments, AI, scaling, production"},
         "lessons": [
           { "id": "project-payments", "title": {"vi": "Thanh toán và webhook: idempotency, chữ ký, state machine", "en": "Payments and webhooks: idempotency, signatures, state machines"} },
           { "id": "project-ai-chatbot", "title": {"vi": "Chatbot AI với RAG: pgvector, embedding, streaming", "en": "An AI chatbot with RAG: pgvector, embeddings, streaming"} },
+          { "id": "project-scaling", "title": {"vi": "Scale ngang một API: load test, tìm điểm nghẽn, nhiều instance", "en": "Scaling an API out: load testing, bottlenecks, multiple instances"} },
           { "id": "project-production", "title": {"vi": "Đưa hệ thống lên production: Docker, CI/CD, giám sát", "en": "Taking it to production: Docker, CI/CD, monitoring"} }
+        ]
+      },
+      {
+        "title": {"vi": "Dự án tổng hợp", "en": "Capstone"},
+        "description": {"vi": "SaaS quản lý kho/POS nhiều tenant: ghép mọi thứ của khóa Chuyên sâu", "en": "A multi-tenant inventory/POS SaaS that ties together the Advanced course"},
+        "lessons": [
+          { "id": "project-saas-foundation", "title": {"vi": "SaaS kho/POS (phần 1): monorepo, Drizzle, RLS, oRPC", "en": "Inventory/POS SaaS (part 1): monorepo, Drizzle, RLS, oRPC"} },
+          { "id": "project-saas-events-ai", "title": {"vi": "SaaS kho/POS (phần 2): Kafka, job nền, AI agent, deploy", "en": "Inventory/POS SaaS (part 2): Kafka, background jobs, an AI agent, deployment"} }
         ]
       }
     ]

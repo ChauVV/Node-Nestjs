@@ -1,10 +1,10 @@
 {
   "meta": {
-    "description": "Three courses: Node.js from Junior to Master, NestJS and real-world projects"
+    "description": "Four courses: Node.js from Junior to Master, NestJS, Advanced (SaaS, events, AI) and real-world projects"
   },
   "home": {
     "title": "Learn Node.js & NestJS",
-    "intro": "Three courses that build on each other: Node.js foundations from Junior to Master, NestJS for structured backends, and real-world projects that put it all together. Each lesson covers concepts, runnable examples, common mistakes, interview questions and exercises."
+    "intro": "Four courses that build on each other: Node.js foundations from Junior to Master, NestJS for structured backends, an Advanced course (advanced PostgreSQL, multi-tenancy, type-safe APIs, Kafka, AI agents), and real-world projects that put it all together. Each lesson covers concepts, runnable examples, common mistakes, interview questions and exercises."
   },
   "course": {
     "label": "Course",

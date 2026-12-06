@@ -1,10 +1,10 @@
 {
   "meta": {
-    "description": "Ba khóa học: Node.js từ Junior đến Master, NestJS và dự án thực tế"
+    "description": "Bốn khóa học: Node.js từ Junior đến Master, NestJS, Chuyên sâu (SaaS, sự kiện, AI) và dự án thực tế"
   },
   "home": {
     "title": "Học Node.js & NestJS",
-    "intro": "Ba khóa học nối tiếp nhau: nền tảng Node.js từ Junior đến Master, NestJS để xây backend có cấu trúc, và các dự án thực tế để ghép mọi thứ lại. Mỗi bài có khái niệm, ví dụ chạy được, lỗi thường gặp, câu hỏi phỏng vấn và bài tập."
+    "intro": "Bốn khóa học nối tiếp nhau: nền tảng Node.js từ Junior đến Master, NestJS để xây backend có cấu trúc, khóa Chuyên sâu (PostgreSQL nâng cao, multi-tenancy, API type-safe, Kafka, AI agent), và các dự án thực tế để ghép mọi thứ lại. Mỗi bài có khái niệm, ví dụ chạy được, lỗi thường gặp, câu hỏi phỏng vấn và bài tập."
   },
   "course": {
     "label": "Khóa",

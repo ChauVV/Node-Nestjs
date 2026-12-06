@@ -226,7 +226,7 @@ function CourseNav({ lang, courses, labels, pathname }: NavProps & { pathname: s
                 className={`${itemClass(false)} w-full ${course.id === activeCourse ? "!text-zinc-900 dark:!text-zinc-50" : ""}`}
               >
                 <CourseIcon id={course.id} className="shrink-0" />
-                <span className="flex-1 truncate text-left">{course.title}</span>
+                <span className="flex-1 text-left leading-snug">{course.title}</span>
                 <span className="text-xs text-zinc-400 tabular-nums dark:text-zinc-500">{course.lessonCount}</span>
                 <ChevronIcon
                   width={14}

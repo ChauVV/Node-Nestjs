@@ -62,6 +62,13 @@ export function CourseIcon({ id, ...p }: { id: string } & SVGProps<SVGSVGElement
           <path d="m3 16.5 9 4.5 9-4.5" />
         </Icon>
       );
+    case "advanced":
+      return (
+        <Icon {...p}>
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+          <path d="m12 7.5 1.4 3.1 3.1 1.4-3.1 1.4L12 16.5l-1.4-3.1L7.5 12l3.1-1.4z" />
+        </Icon>
+      );
     default:
       return (
         <Icon {...p}>
